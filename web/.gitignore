@@ -1,0 +1,10 @@
+node_modules
+dist
+.vercel
+shots
+*.log
+
+# secrets: never commit
+.env
+.env.local
+.env.*.local
