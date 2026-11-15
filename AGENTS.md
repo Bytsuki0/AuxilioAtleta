@@ -7,6 +7,7 @@ Everything user-facing (app copy, board stickies, pitch) is **Brazilian Portugue
 ## Where to look
 
 - **Behaviour** of the app (scope, features, statuses, rules, screens, e-mails) → [docs/product-spec.md](docs/product-spec.md)
+- **The code** of the prototype → [web/](web) (Vite + React + Supabase; how to run it is in build.md §8.2.1)
 - **Building** the prototype (schema, security, stack, seed, demo path, definition of done) → [docs/build.md](docs/build.md)
 - **Miro board** reads or edits, frame ids, sticky conventions → [docs/miro-board.md](docs/miro-board.md)
 - **Pitch**, opening story, Q&A, validation conversations → [docs/pitch-and-validation.md](docs/pitch-and-validation.md)

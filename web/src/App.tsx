@@ -10,7 +10,6 @@ const ModeloTermo = lazy(() => import('./pages/ModeloTermo'))
 const AdminLogin = lazy(() => import('./pages/admin/Login'))
 const AdminFila = lazy(() => import('./pages/admin/Fila'))
 const AdminDetalhe = lazy(() => import('./pages/admin/Detalhe'))
-const Estilo = lazy(() => import('./pages/Estilo'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 export default function App() {
@@ -29,8 +28,6 @@ export default function App() {
         <Route path="/admin" element={<AdminFila />} />
         <Route path="/admin/pedido/:id" element={<AdminDetalhe />} />
 
-        {/* Living style guide of the design system */}
-        <Route path="/estilo" element={<Estilo />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>

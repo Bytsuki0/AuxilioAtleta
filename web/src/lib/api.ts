@@ -33,6 +33,8 @@ function toApiError(error: PgError): ApiError {
   if (/failed to fetch|networkerror|load failed/i.test(message)) return new ApiError(OFFLINE, 'sem_conexao')
   // Raised on purpose by our functions: P0001 + pt-BR message + machine code in hint.
   if (error.code === 'P0001') return new ApiError(message, (error.hint as ApiErrorCode) || 'erro')
+  // The database refused the call outright: an admin function without a staff session.
+  if (error.code === '42501') return new ApiError('Entre com a conta da Secretaria para continuar.', 'nao_autorizado')
   // A token that is not a uuid never matches a request.
   if (error.code === '22P02') {
     return new ApiError('Não encontramos este pedido. Confira se o link está completo.', 'pedido_nao_encontrado')

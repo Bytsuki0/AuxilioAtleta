@@ -187,6 +187,19 @@ export function isValidCpf(input: string): boolean {
 - **Supabase:** Postgres, Auth (staff only), Storage, RPC functions.
 - Free-tier Supabase projects **pause when idle**. Open the app about 1 hour before the pitch to wake it.
 
+### 8.2.1 What was built (2026-11-14)
+
+The prototype lives in [`web/`](../web). Framework: **Vite + React + Tailwind v4** (not Next.js: the build machine did not have the memory for it; it deploys to Vercel the same way).
+
+- Run: `cd web && npm install && npm run dev` (http://localhost:3000). Keys are in `web/.env.local` (git-ignored); `web/.env.example` lists them.
+- Database: `web/supabase/schema.sql`, `functions.sql`, `seed.sql`, `reset.sql`. Apply with `npm run db:apply` (rebuilds everything), `npm run db:reset` (empty tables and bucket, re-seed: run before and after the pitch).
+- Checks: `npm run test:rpc` (76 server-rule checks over the real API) and `node scripts/e2e-demo.mjs` (the demo path on a phone viewport; screenshots in `web/shots/demo/`).
+- Added to the sketch in §6.2: table `window_overrides`. The servidora creates a "liberação" code in the queue and the athlete opens `/pedido?liberacao=CODE`.
+- The review concludes on its own when no document is left pending: any rejected → Pendente de correção (+ e-mail); all accepted → Apto.
+- Seed protocols are AA-2026-0033 to 0041, with fixed private links `/p/00000000-0000-4000-8000-0000000000NN`; the first live request after a reset is AA-2026-0042.
+- Prototype shortcuts, marked as such on screen: "Preencher com exemplo" on the form (the adult example carries the old proof of address for the demo), "usar exemplo" on each upload, and a one-tap demo login for the servidora (remove `VITE_DEMO_STAFF_*` to hide it).
+- Brand in the UI is the **Sporttech** logo with "Auxílio Atleta" as the product name; `APP_NAME` is still open in [open-items.md](open-items.md).
+
 ### 8.3 What's real and what's simulated [DECIDIDO]
 
 | Real | Simulated |
