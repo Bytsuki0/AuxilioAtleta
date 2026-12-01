@@ -1,0 +1,16 @@
+# Copie para .dev.vars (que NÃO vai para o Git) e preencha.
+# Aqui ficam só valores NÃO sensíveis (Supabase → Project Settings → API).
+
+SUPABASE_URL=https://SEU-PROJETO.supabase.co
+SUPABASE_PUBLISHABLE_KEY=sb_publishable_XXXXXXXXXXXXXXXX
+
+# Turnstile (opcional): só liga com esta chave pública E a secreta no terminal.
+# Para testar em localhost, use a chave de teste da Cloudflare que sempre passa.
+# TURNSTILE_SITE_KEY=1x00000000000000000000AA
+
+# Chaves SENSÍVEIS nunca entram em arquivo. Defina no terminal (PowerShell),
+# na janela em que for rodar o comando:
+#
+#   $env:SUPABASE_ACCESS_TOKEN = "sbp_..."         # npm run migrate / db:pull / gen:types
+#   $env:SUPABASE_SECRET_KEY   = "sb_secret_..."   # npm run dev (só se o backend usar clienteAdmin)
+#   $env:TURNSTILE_SECRET_KEY  = "0x..."           # npm run dev (só com o Turnstile ligado)

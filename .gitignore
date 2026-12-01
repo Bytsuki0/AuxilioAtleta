@@ -1,0 +1,16 @@
+# dependencias
+node_modules/
+
+# isso aqui é perigoso pra dedeu, meche nao rapaziada
+.env
+.env.*
+.dev.vars
+!.dev.vars.example
+
+# arquivos gerados pelo wrangler
+.wrangler/
+
+# sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
