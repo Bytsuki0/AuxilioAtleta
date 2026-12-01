@@ -1,0 +1,31 @@
+{
+  "name": "sesspsoft",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sistema de Gestão do Auxílio Atleta - SESPP",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "deploy": "wrangler pages deploy",
+    "test": "node --test",
+    "test:watch": "node --test --watch",
+    "lint:migrations": "node scripts/lint-migrations.js",
+    "check": "npm run lint:migrations && npm test",
+    "migrate": "node scripts/migrate.js",
+    "migrate:status": "node scripts/migrate.js --status",
+    "migrate:new": "node scripts/migrate-new.js",
+    "db:pull": "node scripts/db-pull.js",
+    "gen:types": "node scripts/gen-types.js"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.0",
+    "wrangler": "^4.159.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.0",
+    "pdf-lib": "^1.17.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

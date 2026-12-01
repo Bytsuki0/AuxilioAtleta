@@ -1,0 +1,18 @@
+# Worker separado do Pages: só o Cron Trigger do job diário (D5).
+# Publicar: npx wrangler deploy --config workers/prazos/wrangler.toml
+# Segredo: npx wrangler secret put PRAZOS_SEGREDO --config workers/prazos/wrangler.toml
+name = "auxilio-atleta-prazos"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+# 09:00 UTC = 06:00 em Brasília, todo dia
+[triggers]
+crons = ["0 9 * * *"]
+
+[vars]
+SITE_URL = "https://sesspsoft.pages.dev"
+
+# Logs guardados no painel (Workers & Pages > auxilio-atleta-prazos > Observability),
+# para conferir cada execução do cron depois que ela acontece
+[observability]
+enabled = true
